@@ -1,75 +1,64 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
-import { GraduationCap, MapPin, Calendar } from "lucide-react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MetadataLabel } from "@/components/ui/MetadataLabel";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function EducationSection() {
   const { education } = usePortfolioStore();
 
   return (
-    <section id="education" className="py-24 bg-slate-50 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <span className="section-badge mb-4">
-            <GraduationCap className="w-3.5 h-3.5" /> Education
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-4">
-            Education & Qualifications
-          </h2>
-        </motion.div>
+    <section id="education" className="py-20 md:py-28 bg-[#EFECE5]/60">
+      <div className="editorial-container">
+        <SectionHeader
+          index="06"
+          label="Education & Journey"
+          title="Academic foundations & progression."
+        />
 
-        {/* Timeline */}
-        <div className="max-w-3xl mx-auto relative">
-          {/* Timeline Line */}
-          <div className="absolute left-[23px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-slate-200" />
-
+        <div className="border-t border-[#DEDAD0]">
           {education.map((edu, index) => (
-            <motion.div
+            <Reveal
               key={edu.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative flex items-start mb-10 last:mb-0 ${
-                index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
+              delay={Math.min(index * 0.06, 0.24)}
+              className="py-7 md:py-9 border-b border-[#DEDAD0] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
             >
-              {/* Dot */}
-              <div className="absolute left-[16px] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-white border-[3px] border-blue-500 z-10 shadow-sm" />
-
-              {/* Card */}
-              <div
-                className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
-                  index % 2 === 0 ? "md:mr-auto md:pr-8" : "md:ml-auto md:pl-8"
-                }`}
-              >
-                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Calendar className="w-3.5 h-3.5 text-blue-500" />
-                    <span className="text-xs font-semibold text-blue-600 uppercase tracking-wide">
-                      {edu.year}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
-                    {edu.degree}
-                  </h3>
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <MapPin className="w-3 h-3 text-slate-400" />
-                    <span className="text-sm text-slate-500">{edu.institution}</span>
-                  </div>
-                  <p className="text-sm text-slate-400">{edu.details}</p>
-                </div>
+              <div className="lg:col-span-3">
+                <MetadataLabel accent>{edu.year}</MetadataLabel>
               </div>
-            </motion.div>
+
+              <div className="lg:col-span-5">
+                <h3 className="font-serif text-2xl font-normal text-[#141413] leading-snug">
+                  {edu.degree}
+                </h3>
+                <p className="mt-1.5 text-sm md:text-base text-[#57554E]">
+                  {edu.institution}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 lg:text-right">
+                <p className="text-sm text-[#57554E] leading-relaxed">
+                  {edu.details}
+                </p>
+              </div>
+            </Reveal>
           ))}
+
+          {/* Reserved placeholder for future professional experience */}
+          <Reveal
+            delay={0.2}
+            className="py-7 md:py-9 border-b border-[#DEDAD0] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
+          >
+            <div className="lg:col-span-3">
+              <MetadataLabel>Experience</MetadataLabel>
+            </div>
+            <div className="lg:col-span-9">
+              <p className="font-mono text-xs text-[#8C8980]">
+                [Placeholder: Professional experience, internships, and key milestones will be documented here.]
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
