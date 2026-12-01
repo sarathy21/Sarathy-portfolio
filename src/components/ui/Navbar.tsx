@@ -6,157 +6,161 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useKonamiCode } from "@/hooks/useKonamiCode";
-
-const navLinks = [
-  { label: "Story", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Experiments", href: "/experiments" },
-  { label: "Skills", href: "/skills" },
-  { label: "Journey", href: "/journey" },
-  { label: "Contact", href: "/contact" },
-];
+import { REQUEST_CHAPTERS, getChapterIndexForPath } from "@/lib/chapters";
 
 export function Navbar() {
   useKonamiCode();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  const activeChapterIndex = getChapterIndexForPath(pathname);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          scrolled || pathname !== "/"
-            ? "bg-[#F7F4EF]/95 border-b border-[#DEDAD0]"
-            : "bg-transparent"
-        }`}
-      >
+    <header className="fixed top-3 md:top-4 left-0 right-0 z-50 px-4 pointer-events-none">
+      <div className="max-w-5xl mx-auto">
+        {/* Floating Centered Pill Navigation */}
         <nav
           aria-label="Primary"
-          className="editorial-container h-18 flex items-center justify-between"
+          className="pointer-events-auto flex items-center justify-between gap-3 rounded-full bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#DCDFEC] px-4 py-2 md:px-5 md:py-2.5 shadow-[0_8px_28px_rgba(14,19,48,0.06)]"
         >
-          {/* Masthead Wordmark */}
+          {/* Brand */}
           <Link
             href="/"
-            className="font-serif text-xl md:text-2xl tracking-[-0.02em] text-[#141413] hover:text-[#D9533F] transition-colors"
+            onClick={() => setMobileOpen(false)}
+            className="inline-flex items-center gap-2 font-display text-base md:text-lg font-semibold tracking-[-0.02em] text-[#0E1330] hover:text-[#3B3BFF] transition-colors shrink-0 pl-1"
           >
-            Sarathy<span className="text-[#D9533F]">.</span>me
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-[#12A064]"
+            />
+            <span>sarathy.me</span>
           </Link>
 
-          {/* Desktop Index */}
-          <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
+          {/* Desktop Six Chapters */}
+          <div className="hidden md:flex items-center gap-1">
+            {REQUEST_CHAPTERS.map((chapter, index) => {
+              const active = index === activeChapterIndex;
               return (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={chapter.href}
+                  href={chapter.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1 text-sm transition-colors ${
+                  className={`relative px-3 py-1.5 rounded-full text-sm transition-colors ${
                     active
-                      ? "text-[#141413] font-medium"
-                      : "text-[#57554E] hover:text-[#141413]"
+                      ? "text-[#3B3BFF] font-medium"
+                      : "text-[#55597A] hover:text-[#0E1330]"
                   }`}
                 >
-                  {link.label}
                   {active && (
                     <motion.span
-                      layoutId="nav-active-underline"
+                      layoutId="request-nav-pill"
                       transition={{
                         duration: prefersReducedMotion ? 0 : 0.25,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#D9533F]"
+                      className="absolute inset-0 rounded-full bg-[#3B3BFF]/10 border border-[#3B3BFF]/20"
                     />
                   )}
+                  <span className="relative z-10">{chapter.label}</span>
                 </Link>
               );
             })}
+          </div>
+
+          {/* Right Actions: Electric-Indigo Resume Pill + Mobile Menu Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="/documents/sarathy.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.12em] text-[#141413] border-b border-[#141413] pb-0.5 hover:text-[#D9533F] hover:border-[#D9533F] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#3B3BFF] text-[#FFFFFF] hover:bg-[#0E1330] transition-colors px-3.5 py-1.5 md:px-4 text-xs font-mono uppercase tracking-[0.08em]"
             >
-              Resume <ArrowUpRight className="w-3.5 h-3.5" />
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DCDFEC] text-[#0E1330] hover:border-[#3B3BFF] hover:text-[#3B3BFF] transition-colors"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-chapter-drawer"
+            >
+              {mobileOpen ? (
+                <X className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Menu className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
-
-          {/* Mobile Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 -mr-2 text-[#141413] hover:text-[#D9533F] transition-colors"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
         </nav>
-      </header>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-18 z-40 bg-[#F7F4EF] border-b border-[#DEDAD0] md:hidden"
-          >
-            <div className="editorial-container py-4 flex flex-col divide-y divide-[#DEDAD0]">
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className={`py-3.5 text-base flex items-center justify-between transition-colors ${
-                      active
-                        ? "text-[#D9533F] font-medium"
-                        : "text-[#141413] hover:text-[#D9533F]"
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {active && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
-                        Current
+        {/* Compact Mobile Drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-chapter-drawer"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+              className="pointer-events-auto mt-2 rounded-2xl bg-[#FFFFFF] border border-[#DCDFEC] shadow-[0_14px_36px_rgba(14,19,48,0.1)] p-3 md:hidden"
+            >
+              <div className="flex flex-col divide-y divide-[#DCDFEC]">
+                {REQUEST_CHAPTERS.map((chapter, index) => {
+                  const active = index === activeChapterIndex;
+                  return (
+                    <Link
+                      key={chapter.href}
+                      href={chapter.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between px-3 py-3 text-sm rounded-lg transition-colors ${
+                        active
+                          ? "text-[#3B3BFF] font-medium bg-[#3B3BFF]/5"
+                          : "text-[#0E1330] hover:text-[#3B3BFF]"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={`font-mono text-xs ${
+                            active ? "text-[#3B3BFF]" : "text-[#55597A]"
+                          }`}
+                        >
+                          {chapter.number}
+                        </span>
+                        <span>{chapter.label}</span>
                       </span>
-                    )}
-                  </Link>
-                );
-              })}
-              <a
-                href="/documents/sarathy.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="py-4 inline-flex items-center justify-between font-mono text-xs uppercase tracking-[0.12em] text-[#D9533F]"
-              >
-                <span>Resume (PDF)</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                      {active ? (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#0B7A4B]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#12A064]" />
+                          Active
+                        </span>
+                      ) : (
+                        <span className="font-mono text-[11px] text-[#55597A]">
+                          {chapter.description}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 }

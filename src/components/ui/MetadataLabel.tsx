@@ -6,7 +6,7 @@ interface MetadataLabelProps {
   className?: string;
 }
 
-/** Monospace editorial metadata label for section indices, dates, and tags. */
+/** Monospace metadata label for chapter indices, status tags, and dates. */
 export function MetadataLabel({
   children,
   accent = false,
@@ -16,7 +16,7 @@ export function MetadataLabel({
     <span
       className={cn(
         "inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] leading-none",
-        accent ? "text-[#D9533F]" : "text-[#8C8980]",
+        accent ? "text-[#3B3BFF]" : "text-[#55597A]",
         className
       )}
     >

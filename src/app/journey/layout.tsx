@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Education & Journey",
+  title: "05 Journey — Education & Timeline",
   description:
     "Academic timeline and journey of Sarathy S — from school through postgraduate studies in Cloud Computing and AI.",
+  alternates: { canonical: "/journey" },
   openGraph: {
-    title: "Education & Journey | Sarathy.me",
+    title: "05 Journey — Education & Timeline | Sarathy.me",
+    description:
+      "Academic foundations, milestones, and progression from school to MCA.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "05 Journey — Education & Timeline | Sarathy.me",
     description:
       "Academic foundations, milestones, and progression from school to MCA.",
   },

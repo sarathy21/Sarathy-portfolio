@@ -2,122 +2,218 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECT_CASE_STUDIES } from "@/data/projects";
+import { PROJECT_CASE_STUDIES, type ProjectCaseStudy } from "@/data/projects";
 import { MetadataLabel } from "@/components/ui/MetadataLabel";
 import { EditorialRule } from "@/components/ui/EditorialRule";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageTransition } from "@/components/ui/PageTransition";
 
+const statusBadgeStyles: Record<ProjectCaseStudy["status"], string> = {
+  Documented: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  "In Progress": "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
+  Concept: "bg-[#D6F25B]/60 text-[#0E1330] border-[#0E1330]/20",
+  Placeholder: "bg-[#F5F6FA] text-[#55597A] border-[#DCDFEC]",
+};
+
 export default function ProjectIndexPage() {
-  const featured = PROJECT_CASE_STUDIES.filter((p) => p.featured);
-  const rest = PROJECT_CASE_STUDIES.filter((p) => !p.featured);
+  const leadProjects = PROJECT_CASE_STUDIES.slice(0, 2);
+  const directoryProjects = PROJECT_CASE_STUDIES.slice(2);
 
   return (
     <PageTransition>
       <main>
-        <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-[#F7F4EF]">
-          <div className="editorial-container">
-            <Reveal className="mb-6">
+        {/* Header */}
+        <section className="pt-28 pb-14 md:pt-36 md:pb-18 bg-[#F5F6FA]">
+          <div className="request-container">
+            <Reveal className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <MetadataLabel accent>
-                <span>Index</span>
-                <span className="text-[#DEDAD0]">/</span>
-                <span className="text-[#57554E]">All Projects</span>
+                <span>02</span>
+                <span className="text-[#DCDFEC]">/</span>
+                <span className="text-[#55597A]">Build — Project Directory</span>
               </MetadataLabel>
+              <MetadataLabel>7 Documented &amp; Explored Entries</MetadataLabel>
             </Reveal>
 
             <EditorialRule className="mb-10 md:mb-14" />
 
-            <Reveal delay={0.05}>
-              <h1 className="font-serif text-[clamp(2.5rem,5.5vw,5rem)] font-normal tracking-[-0.025em] leading-[1.02] text-[#141413] max-w-4xl">
-                Seven chapters of{" "}
-                <span className="italic text-[#57554E]">
-                  building &amp; problem-solving.
-                </span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-[56ch] text-base md:text-lg text-[#57554E] leading-relaxed">
-                A curated index of systems, applications, and prototypes —
-                each telling a story of curiosity, technical exploration, and
-                practical outcomes.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Featured Projects — large editorial cards */}
-        <section className="py-12 md:py-16 bg-[#EFECE5]">
-          <div className="editorial-container">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-              {featured.map((project, idx) => (
-                <Reveal key={project.slug} delay={idx * 0.08}>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="group block border border-[#DEDAD0] bg-[#F7F4EF] p-6 md:p-8 hover:border-[#141413] transition-colors h-full"
-                  >
-                    <div className="flex items-center justify-between gap-4 mb-5">
-                      <MetadataLabel accent>{project.number}</MetadataLabel>
-                      <MetadataLabel>{project.category}</MetadataLabel>
-                    </div>
-                    <h2 className="font-serif text-2xl md:text-3xl font-normal text-[#141413] leading-snug group-hover:text-[#D9533F] transition-colors">
-                      {project.title}
-                    </h2>
-                    <p className="mt-3 text-sm md:text-base text-[#57554E] leading-relaxed max-w-[52ch]">
-                      {project.summary}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[11px] px-2.5 py-1 border border-[#DEDAD0] text-[#57554E]"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#141413] group-hover:text-[#D9533F] transition-colors">
-                      View Case Study{" "}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <Reveal delay={0.05} className="lg:col-span-8">
+                <h1 className="font-display text-[clamp(2.5rem,5.8vw,5rem)] font-bold tracking-[-0.03em] leading-[1.02] text-[#0E1330]">
+                  Seven projects &amp;{" "}
+                  <span className="font-serif italic font-normal text-[#3B3BFF]">
+                    system studies.
+                  </span>
+                </h1>
+              </Reveal>
+              <Reveal delay={0.1} className="lg:col-span-4">
+                <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed">
+                  Honest architectural breakdowns distinguishing documented
+                  builds from active explorations and early concepts.
+                </p>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* Remaining Projects — editorial rows */}
-        <section className="py-12 md:py-16 bg-[#F7F4EF]">
-          <div className="editorial-container">
-            <div className="border-t border-[#DEDAD0]">
-              {rest.map((project, idx) => (
-                <Reveal key={project.slug} delay={Math.min(idx * 0.05, 0.25)}>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-7 md:py-9 border-b border-[#DEDAD0] items-baseline hover:bg-[#EFECE5]/40 px-2 -mx-2 transition-colors"
-                  >
-                    <div className="md:col-span-1">
-                      <span className="font-mono text-xs text-[#D9533F] tracking-[0.14em]">
-                        {project.number}
-                      </span>
-                    </div>
-                    <div className="md:col-span-5">
-                      <h2 className="font-serif text-xl md:text-2xl font-normal text-[#141413] group-hover:text-[#D9533F] transition-colors leading-snug">
+        {/* Lead Large Project Entries */}
+        <section className="pb-12 bg-[#F5F6FA]">
+          <div className="request-container space-y-8">
+            {leadProjects.map((project, idx) => (
+              <Reveal key={project.slug} delay={idx * 0.08}>
+                <article className="rounded-3xl bg-[#FFFFFF] border border-[#DCDFEC] hover:border-[#3B3BFF]/60 transition-colors p-6 sm:p-8 lg:p-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="lg:col-span-7 space-y-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-xs font-semibold text-[#3B3BFF]">
+                          {project.number}
+                        </span>
+                        <span className="text-[#DCDFEC]">/</span>
+                        <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#55597A]">
+                          {project.category}
+                        </span>
+                        <span
+                          className={`ml-auto font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border ${
+                            statusBadgeStyles[project.status]
+                          }`}
+                        >
+                          {project.status}
+                        </span>
+                      </div>
+
+                      <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.02em] text-[#0E1330]">
                         {project.title}
                       </h2>
-                    </div>
-                    <div className="md:col-span-4">
-                      <p className="text-sm text-[#57554E] leading-relaxed">
+                      <p className="font-serif italic text-lg md:text-xl text-[#3A3F60]">
                         {project.subtitle}
                       </p>
+                      <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed max-w-[58ch]">
+                        {project.summary}
+                      </p>
+                      <p className="font-mono text-xs text-[#55597A]">
+                        Role: {project.role}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {project.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="font-mono text-[11px] px-3 py-1 rounded-full bg-[#F5F6FA] border border-[#DCDFEC] text-[#3A3F60]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-2">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#3B3BFF] text-[#FFFFFF] hover:bg-[#0E1330] transition-colors px-5 py-2.5 text-sm font-medium"
+                        >
+                          <span>Open Case Study</span>
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                    <div className="md:col-span-2 md:text-right flex items-center md:justify-end gap-3">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8C8980]">
-                        {project.status}
-                      </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8C8980] group-hover:text-[#D9533F] transition-colors" />
+
+                    {/* Conceptual Schematic Preview */}
+                    <div className="lg:col-span-5">
+                      <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCDFEC] p-5">
+                        <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#DCDFEC]">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#55597A]">
+                            Conceptual Flow
+                          </span>
+                          <span className="font-mono text-[10px] text-[#3B3BFF]">
+                            Not a Screenshot
+                          </span>
+                        </div>
+                        <ol className="space-y-2.5">
+                          {project.workflowSteps.map((step, sIdx) => (
+                            <li
+                              key={step.label}
+                              className="flex items-start gap-2.5 rounded-xl bg-[#FFFFFF] border border-[#DCDFEC] p-3"
+                            >
+                              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-[#3B3BFF]/10 text-[#3B3BFF] shrink-0">
+                                {String(sIdx + 1).padStart(2, "0")}
+                              </span>
+                              <div>
+                                <div className="text-xs font-semibold text-[#0E1330]">
+                                  {step.label}
+                                </div>
+                                <div className="text-[11px] text-[#55597A] leading-snug">
+                                  {step.detail}
+                                </div>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
                     </div>
-                  </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Directory Entries 03 - 07 */}
+        <section className="py-12 md:py-16 bg-[#F5F6FA]">
+          <div className="request-container">
+            <div className="rounded-3xl bg-[#FFFFFF] border border-[#DCDFEC] divide-y divide-[#DCDFEC]">
+              {directoryProjects.map((project, idx) => (
+                <Reveal key={project.slug} delay={Math.min(idx * 0.05, 0.2)}>
+                  <article className="p-6 sm:p-8 hover:bg-[#F5F6FA]/70 transition-colors">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      <div className="lg:col-span-3 flex lg:flex-col justify-between gap-2">
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-sm font-semibold text-[#3B3BFF]">
+                            {project.number}
+                          </span>
+                          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#55597A]">
+                            {project.category}
+                          </span>
+                        </div>
+                        <span
+                          className={`inline-flex w-fit font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border ${
+                            statusBadgeStyles[project.status]
+                          }`}
+                        >
+                          {project.status}
+                        </span>
+                      </div>
+
+                      <div className="lg:col-span-6 space-y-2">
+                        <h2 className="font-display text-2xl font-bold text-[#0E1330]">
+                          {project.title}
+                        </h2>
+                        <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed">
+                          {project.summary}
+                        </p>
+                        <p className="font-mono text-xs text-[#55597A]">
+                          Role: {project.role}
+                        </p>
+                      </div>
+
+                      <div className="lg:col-span-3 flex flex-col lg:items-end justify-between gap-4">
+                        <div className="flex flex-wrap lg:justify-end gap-1.5">
+                          {project.tech.map((t) => (
+                            <span
+                              key={t}
+                              className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#F5F6FA] border border-[#DCDFEC] text-[#55597A]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3B3BFF] hover:text-[#0E1330] transition-colors"
+                        >
+                          <span>View Case Study</span>
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
                 </Reveal>
               ))}
             </div>

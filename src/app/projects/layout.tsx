@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "02 Build — Projects",
   description:
-    "Seven detailed case studies by Sarathy S — PortfolioForge, OpenBot, Thirukkural AI, Job Portal, and more.",
+    "Seven detailed case studies by Sarathy S — PortfolioForge, OpenBot, Personal AI Course, Job Portal, Thirukkural AI, Billing Software, and LinkedIn Automation.",
+  alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects | Sarathy.me",
+    title: "02 Build — Projects | Sarathy.me",
     description:
-      "A curated index of systems, applications, and prototypes by Sarathy S.",
+      "Seven detailed case studies and conceptual system designs by Sarathy S.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "02 Build — Projects | Sarathy.me",
+    description:
+      "Seven detailed case studies and conceptual system designs by Sarathy S.",
   },
 };
 

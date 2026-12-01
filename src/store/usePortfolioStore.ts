@@ -60,13 +60,21 @@ export interface PortfolioState {
   removeEducation: (id: string) => void;
 }
 
-export const DEFAULT_ABOUT_BIO = `I'm Sarathy — someone whose curiosity about technology began long before computer science became a subject in school.
+const PREVIOUS_DEFAULT_BIO = `I'm Sarathy — someone whose curiosity about technology began long before computer science became a subject in school.
 
 What started as an interest in understanding how things work gradually grew into a desire to explore, experiment and create. Technology became more than something to use; it became a space to ask questions, solve problems and turn ideas into working experiences.
 
 As I moved through my academic journey, that curiosity expanded into web development, cloud technologies, artificial intelligence and automation. Each project became an opportunity to explore a different idea, understand a new tool and discover how technology could make everyday work simpler.
 
 Today, I'm continuing that journey through building digital products, experimenting with AI-powered systems and exploring the possibilities of intelligent automation. I'm still learning, still experimenting and always looking for the next interesting problem to solve.`;
+
+export const DEFAULT_ABOUT_BIO = `I'm Sarathy — someone whose curiosity about technology began long before computer science became a subject in school.
+
+What started as an interest in understanding how things work gradually grew into a desire to explore, experiment and create.
+
+Technology became more than something to use; it became a space to ask questions, solve problems and turn ideas into working experiences.
+
+Today, I'm continuing that journey through building digital products, exploring cloud technologies, experimenting with AI-powered systems and discovering the possibilities of intelligent automation.`;
 
 export const usePortfolioStore = create<PortfolioState>()(
   persist(
@@ -374,6 +382,17 @@ export const usePortfolioStore = create<PortfolioState>()(
     }),
     {
       name: "portfolio-storage-v6",
+      version: 2,
+      migrate: (persistedState: unknown) => {
+        if (!persistedState || typeof persistedState !== "object") {
+          return persistedState as PortfolioState;
+        }
+        const state = persistedState as Partial<PortfolioState>;
+        if (state.aboutBio === PREVIOUS_DEFAULT_BIO) {
+          return { ...state, aboutBio: DEFAULT_ABOUT_BIO } as PortfolioState;
+        }
+        return state as PortfolioState;
+      },
     }
   )
 );

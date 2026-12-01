@@ -8,7 +8,7 @@ interface EditorialRuleProps {
   animated?: boolean;
 }
 
-/** 1px hairline editorial divider with optional scroll-triggered draw-in. */
+/** 1px structural divider matching THE REQUEST border token (#DCDFEC). */
 export function EditorialRule({
   className,
   animated = true,
@@ -16,7 +16,7 @@ export function EditorialRule({
   const prefersReducedMotion = useReducedMotion();
 
   if (!animated || prefersReducedMotion) {
-    return <div className={cn("h-px w-full bg-[#DEDAD0]", className)} />;
+    return <div className={cn("h-px w-full bg-[#DCDFEC]", className)} />;
   }
 
   return (
@@ -24,8 +24,8 @@ export function EditorialRule({
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className={cn("h-px w-full bg-[#DEDAD0] origin-left", className)}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className={cn("h-px w-full bg-[#DCDFEC] origin-left", className)}
     />
   );
 }

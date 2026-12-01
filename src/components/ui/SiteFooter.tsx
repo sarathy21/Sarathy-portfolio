@@ -1,95 +1,102 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { MetadataLabel } from "@/components/ui/MetadataLabel";
-
-const footerNavigation = [
-  { label: "Home", href: "/" },
-  { label: "My Story", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Experiments", href: "/experiments" },
-  { label: "Skills", href: "/skills" },
-  { label: "Journey", href: "/journey" },
-  { label: "Contact", href: "/contact" },
-];
+import { REQUEST_CHAPTERS } from "@/lib/chapters";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#141413] text-[#F7F4EF] border-t border-[#DEDAD0]/20">
-      <div className="editorial-container py-14 md:py-18">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#DEDAD0]/20">
-          <div className="lg:col-span-6 space-y-4">
+    <footer className="bg-[#FFFFFF] text-[#0E1330] border-t border-[#DCDFEC]">
+      <div className="request-container pt-14 pb-28 md:pt-16 md:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-[#DCDFEC]">
+          {/* Brand & Closing Line */}
+          <div className="lg:col-span-5 space-y-3">
             <Link
               href="/"
-              className="font-serif text-2xl tracking-[-0.02em] text-[#F7F4EF] hover:text-[#D9533F] transition-colors"
+              className="inline-flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.02em] text-[#0E1330] hover:text-[#3B3BFF] transition-colors"
             >
-              Sarathy<span className="text-[#D9533F]">.</span>me
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full bg-[#12A064]"
+              />
+              <span>sarathy.me</span>
             </Link>
-            <p className="max-w-[46ch] text-sm text-[#DEDAD0]/75 leading-relaxed">
-              A personal digital publication documenting curiosity, software
-              engineering, cloud architecture, and experiments in AI and
-              automation.
+            <p className="max-w-[42ch] text-sm text-[#3A3F60] leading-relaxed">
+              Curiosity started it.{" "}
+              <span className="font-serif italic text-base text-[#0E1330]">
+                Technology became the journey.
+              </span>
             </p>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col sm:flex-row sm:justify-between gap-8">
-            <div>
-              <MetadataLabel className="mb-4 block">Index</MetadataLabel>
-              <ul className="space-y-2">
-                {footerNavigation.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-[#DEDAD0]/80 hover:text-[#D9533F] transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* Six Chapters */}
+          <div className="lg:col-span-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#55597A] mb-4">
+              Chapters
             </div>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {REQUEST_CHAPTERS.map((chapter) => (
+                <li key={chapter.href}>
+                  <Link
+                    href={chapter.href}
+                    className="inline-flex items-center gap-2 text-sm text-[#3A3F60] hover:text-[#3B3BFF] transition-colors"
+                  >
+                    <span className="font-mono text-[11px] text-[#55597A]">
+                      {chapter.number}
+                    </span>
+                    <span>{chapter.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div>
-              <MetadataLabel className="mb-4 block">Direct</MetadataLabel>
-              <ul className="space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href="mailto:sarathy2319@gmail.com"
-                    className="inline-flex items-center gap-1 text-[#DEDAD0]/80 hover:text-[#D9533F] transition-colors"
-                  >
-                    sarathy2319@gmail.com <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/sarathy-s-profile"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#DEDAD0]/80 hover:text-[#D9533F] transition-colors"
-                  >
-                    LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/documents/sarathy.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#DEDAD0]/80 hover:text-[#D9533F] transition-colors"
-                  >
-                    Resume (PDF) <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </li>
-              </ul>
+          {/* Verified Links & Resume */}
+          <div className="lg:col-span-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#55597A] mb-4">
+              Connections
             </div>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="/documents/sarathy.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#3B3BFF] hover:text-[#0E1330] transition-colors"
+                >
+                  <span>Resume (PDF)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/sarathy-s-profile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#3A3F60] hover:text-[#3B3BFF] transition-colors"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:sarathy2319@gmail.com"
+                  className="inline-flex items-center gap-1.5 text-[#3A3F60] hover:text-[#3B3BFF] transition-colors"
+                >
+                  <span>sarathy2319@gmail.com</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="font-mono text-xs text-[#8C8980]">
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p className="font-mono text-xs text-[#55597A]">
             © {new Date().getFullYear()} Sarathy S · Coimbatore, India
           </p>
-          <p className="font-mono text-xs text-[#8C8980]">
-            Sarathy.me — Digital Identity
+          <p className="font-mono text-xs text-[#55597A]">
+            THE REQUEST · 01 Curiosity → 06 Response
           </p>
         </div>
       </div>

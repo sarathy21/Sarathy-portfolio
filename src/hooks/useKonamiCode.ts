@@ -7,7 +7,7 @@ const SECRET_SEQUENCE = ['s', 's', 's'];
 
 export function useKonamiCode() {
   const router = useRouter();
-  const [sequence, setSequence] = useState<string[]>([]);
+  const [, setSequence] = useState<string[]>([]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
