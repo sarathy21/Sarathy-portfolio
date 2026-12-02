@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECT_CASE_STUDIES, type ProjectCaseStudy } from "@/data/projects";
+import {
+  PROJECT_CASE_STUDIES,
+  type ProjectStatusLabel,
+} from "@/data/projects";
 import { MetadataLabel } from "@/components/ui/MetadataLabel";
 import { EditorialRule } from "@/components/ui/EditorialRule";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageTransition } from "@/components/ui/PageTransition";
 
-const statusBadgeStyles: Record<ProjectCaseStudy["status"], string> = {
-  Documented: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
-  "In Progress": "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
-  Concept: "bg-[#D6F25B]/60 text-[#0E1330] border-[#0E1330]/20",
-  Placeholder: "bg-[#F5F6FA] text-[#55597A] border-[#DCDFEC]",
+const statusBadgeStyles: Record<ProjectStatusLabel, string> = {
+  Live: "bg-[#12A064]/12 text-[#0B7A4B] border-[#12A064]/35",
+  Completed: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  Operational: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  Deployed: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  "Local Desktop Application":
+    "bg-[#D6F25B]/60 text-[#0E1330] border-[#0E1330]/20",
+  Prototype: "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
+  "In Development": "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
 };
 
 export default function ProjectIndexPage() {
@@ -31,7 +38,7 @@ export default function ProjectIndexPage() {
                 <span className="text-[#DCDFEC]">/</span>
                 <span className="text-[#55597A]">Build — Project Directory</span>
               </MetadataLabel>
-              <MetadataLabel>7 Documented &amp; Explored Entries</MetadataLabel>
+              <MetadataLabel>6 Engineering Case Studies</MetadataLabel>
             </Reveal>
 
             <EditorialRule className="mb-10 md:mb-14" />
@@ -39,23 +46,24 @@ export default function ProjectIndexPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <Reveal delay={0.05} className="lg:col-span-8">
                 <h1 className="font-display text-[clamp(2.5rem,5.8vw,5rem)] font-bold tracking-[-0.03em] leading-[1.02] text-[#0E1330]">
-                  Seven projects &amp;{" "}
+                  Six projects &amp;{" "}
                   <span className="font-serif italic font-normal text-[#3B3BFF]">
-                    system studies.
+                    engineering studies.
                   </span>
                 </h1>
               </Reveal>
               <Reveal delay={0.1} className="lg:col-span-4">
                 <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed">
-                  Honest architectural breakdowns distinguishing documented
-                  builds from active explorations and early concepts.
+                  Concise summaries, actual operational status, primary
+                  technologies, and execution environments—linking to full
+                  engineering case studies.
                 </p>
               </Reveal>
             </div>
           </div>
         </section>
 
-        {/* Lead Large Project Entries */}
+        {/* Lead Large Project Entries (01 - 02) */}
         <section className="pb-12 bg-[#F5F6FA]">
           <div className="request-container space-y-8">
             {leadProjects.map((project, idx) => (
@@ -89,9 +97,10 @@ export default function ProjectIndexPage() {
                       <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed max-w-[58ch]">
                         {project.summary}
                       </p>
-                      <p className="font-mono text-xs text-[#55597A]">
-                        Role: {project.role}
-                      </p>
+                      <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-[#55597A]">
+                        <span>Environment: {project.hostingEnvironment}</span>
+                        <span>Role: {project.role}</span>
+                      </div>
 
                       <div className="flex flex-wrap gap-2 pt-1">
                         {project.tech.map((t) => (
@@ -115,37 +124,47 @@ export default function ProjectIndexPage() {
                       </div>
                     </div>
 
-                    {/* Conceptual Schematic Preview */}
+                    {/* Workflow Preview */}
                     <div className="lg:col-span-5">
                       <div className="rounded-2xl bg-[#F5F6FA] border border-[#DCDFEC] p-5">
                         <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#DCDFEC]">
                           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#55597A]">
-                            Conceptual Flow
+                            {project.architectureOverview.isConceptual
+                              ? "Conceptual Workflow"
+                              : "System Workflow"}
                           </span>
                           <span className="font-mono text-[10px] text-[#3B3BFF]">
                             Not a Screenshot
                           </span>
                         </div>
                         <ol className="space-y-2.5">
-                          {project.workflowSteps.map((step, sIdx) => (
-                            <li
-                              key={step.label}
-                              className="flex items-start gap-2.5 rounded-xl bg-[#FFFFFF] border border-[#DCDFEC] p-3"
-                            >
-                              <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-[#3B3BFF]/10 text-[#3B3BFF] shrink-0">
-                                {String(sIdx + 1).padStart(2, "0")}
-                              </span>
-                              <div>
-                                <div className="text-xs font-semibold text-[#0E1330]">
-                                  {step.label}
+                          {project.workflowSteps
+                            .slice(0, 5)
+                            .map((step, sIdx) => (
+                              <li
+                                key={step.label}
+                                className="flex items-start gap-2.5 rounded-xl bg-[#FFFFFF] border border-[#DCDFEC] p-3"
+                              >
+                                <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-[#3B3BFF]/10 text-[#3B3BFF] shrink-0">
+                                  {String(sIdx + 1).padStart(2, "0")}
+                                </span>
+                                <div>
+                                  <div className="text-xs font-semibold text-[#0E1330]">
+                                    {step.label}
+                                  </div>
+                                  <div className="text-[11px] text-[#55597A] leading-snug">
+                                    {step.detail}
+                                  </div>
                                 </div>
-                                <div className="text-[11px] text-[#55597A] leading-snug">
-                                  {step.detail}
-                                </div>
-                              </div>
-                            </li>
-                          ))}
+                              </li>
+                            ))}
                         </ol>
+                        {project.workflowSteps.length > 5 && (
+                          <p className="mt-3 font-mono text-[10px] text-[#55597A] text-right">
+                            + {project.workflowSteps.length - 5} more stages in
+                            case study
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -155,7 +174,7 @@ export default function ProjectIndexPage() {
           </div>
         </section>
 
-        {/* Directory Entries 03 - 07 */}
+        {/* Directory Entries 03 - 06 */}
         <section className="py-12 md:py-16 bg-[#F5F6FA]">
           <div className="request-container">
             <div className="rounded-3xl bg-[#FFFFFF] border border-[#DCDFEC] divide-y divide-[#DCDFEC]">
@@ -188,9 +207,10 @@ export default function ProjectIndexPage() {
                         <p className="text-sm md:text-base text-[#3A3F60] leading-relaxed">
                           {project.summary}
                         </p>
-                        <p className="font-mono text-xs text-[#55597A]">
-                          Role: {project.role}
-                        </p>
+                        <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#55597A]">
+                          <span>Environment: {project.hostingEnvironment}</span>
+                          <span>Role: {project.role}</span>
+                        </div>
                       </div>
 
                       <div className="lg:col-span-3 flex flex-col lg:items-end justify-between gap-4">

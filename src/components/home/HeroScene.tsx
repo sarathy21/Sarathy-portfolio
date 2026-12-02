@@ -164,7 +164,7 @@ export function HeroScene() {
                 href="/projects"
                 className="font-mono text-[11px] text-[#3B3BFF] hover:underline"
               >
-                7 Documented Entries →
+                6 Documented Entries →
               </Link>
             </motion.div>
           </div>

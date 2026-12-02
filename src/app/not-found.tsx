@@ -30,7 +30,7 @@ export default function NotFound() {
 
         <p className="mt-6 max-w-[52ch] text-base md:text-lg text-[#3A3F60] leading-relaxed">
           The requested path could not be resolved. Return to the main journey
-          or browse the seven documented project case studies.
+          or browse the six documented project case studies.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">

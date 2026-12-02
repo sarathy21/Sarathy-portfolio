@@ -19,20 +19,20 @@ export const REQUEST_CHAPTERS: RequestChapter[] = [
     id: "build",
     label: "Build",
     href: "/projects",
-    description: "Seven case studies",
+    description: "Six case studies",
   },
   {
     number: "03",
     id: "lab",
     label: "Lab",
-    href: "/experiments",
+    href: "/lab",
     description: "Experiments & direction",
   },
   {
     number: "04",
     id: "stack",
     label: "Stack",
-    href: "/skills",
+    href: "/stack",
     description: "Tools & capabilities",
   },
   {
@@ -53,8 +53,15 @@ export const REQUEST_CHAPTERS: RequestChapter[] = [
 
 /** Return 0-based active chapter index for a route, or -1 if unmapped. */
 export function getChapterIndexForPath(pathname: string): number {
+  const normalized =
+    pathname === "/experiments" || pathname.startsWith("/experiments/")
+      ? "/lab"
+      : pathname === "/skills" || pathname.startsWith("/skills/")
+      ? "/stack"
+      : pathname;
+
   return REQUEST_CHAPTERS.findIndex(
     (chapter) =>
-      pathname === chapter.href || pathname.startsWith(`${chapter.href}/`)
+      normalized === chapter.href || normalized.startsWith(`${chapter.href}/`)
   );
 }

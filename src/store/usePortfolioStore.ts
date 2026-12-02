@@ -194,48 +194,37 @@ export const usePortfolioStore = create<PortfolioState>()(
           slug: "portfolioforge",
           title: "PortfolioForge",
           description:
-            "A resume-to-portfolio generation platform where users upload a resume and generate a personal portfolio website.",
+            "Live AI-powered resume-to-portfolio builder where users upload a PDF resume and customize a personal portfolio website.",
           link: "/projects/portfolioforge",
-          tech: ["Next.js", "TypeScript", "Tailwind CSS", "Cloud Storage"],
+          tech: ["Next.js", "TypeScript", "Tailwind CSS", "AWS S3", "Supabase", "NVIDIA NIM"],
           features: [
-            "Guided resume upload experience",
-            "Structured portfolio generation concept",
+            "Resume PDF upload & structured AI extraction",
+            "Split-pane Visual Editor, AI Copilot & Supabase persistence",
           ],
           isPlaceholder: false,
         },
         {
           id: "2",
           slug: "openbot",
-          title: "OpenBot — Multi-Agent AI Workforce",
+          title: "OpenBot — Multi-Agent System",
           description:
-            "A personal AI workforce composed of specialized agents that coordinate tasks and workflows within strict limits.",
+            "Working personal AI workforce composed of specialized agents that coordinate tasks and workflows within strict limits.",
           link: "/projects/openbot",
-          tech: ["Multi-Agent Orchestration", "Cloud Environment", "AI Workflows"],
+          tech: ["Multi-Agent Orchestration", "Cloud-Hosted Environment", "Messaging Notifications"],
           features: [
             "User → Orchestrator → Specialized Agents → Tools → Results",
-            "Messaging-based notifications and interaction exploration",
+            "Messaging-based notifications and private cloud execution",
           ],
           isPlaceholder: false,
         },
         {
           id: "3",
-          slug: "personal-ai-course",
-          title: "Personal AI Course",
-          description:
-            "An AI learning initiative structured to make practical AI concepts approachable.",
-          link: "/projects/personal-ai-course",
-          tech: ["Curriculum Design", "AI Concepts"],
-          features: [],
-          isPlaceholder: true,
-        },
-        {
-          id: "4",
           slug: "job-portal",
           title: "Job Portal System",
           description:
             "Fullstack job portal application pairing a Next.js frontend with a Spring Boot backend and MySQL database.",
           link: "/projects/job-portal",
-          tech: ["Next.js", "Spring Boot", "MySQL"],
+          tech: ["Next.js", "Spring Boot", "MySQL", "REST API"],
           features: [
             "Separated frontend and backend architecture",
             "REST API integration and relational persistence",
@@ -243,7 +232,7 @@ export const usePortfolioStore = create<PortfolioState>()(
           isPlaceholder: false,
         },
         {
-          id: "5",
+          id: "4",
           slug: "thirukkural-ai",
           title: "Thirukkural AI Chatbot",
           description:
@@ -257,30 +246,30 @@ export const usePortfolioStore = create<PortfolioState>()(
           isPlaceholder: false,
         },
         {
-          id: "6",
+          id: "5",
           slug: "billing-software",
           title: "Billing Software",
           description:
-            "Desktop billing application concept built with Electron and Tailwind CSS.",
+            "Working locally running desktop billing application built with Electron and Tailwind CSS.",
           link: "/projects/billing-software",
           tech: ["Electron", "Tailwind CSS"],
           features: [
-            "Focused desktop invoice workflow",
+            "Locally running desktop invoice workflow",
             "Clean typographic billing interface",
           ],
           isPlaceholder: false,
         },
         {
-          id: "7",
+          id: "6",
           slug: "linkedin-automation",
           title: "LinkedIn Automation",
           description:
-            "Automation workflows for LinkedIn-related activities built around human approval and responsible control.",
+            "Operational LinkedIn-related automation workflows running on a VPS with human approval and reliability guardrails.",
           link: "/projects/linkedin-automation",
-          tech: ["Workflow Orchestration", "Human-in-the-Loop"],
+          tech: ["VPS Hosting", "Workflow Orchestration", "Human-in-the-Loop Approval"],
           features: [
-            "Approval-gated task orchestration",
-            "Reliability and responsible automation focus",
+            "Approval-gated task orchestration on VPS",
+            "Reliability guardrails and controlled execution",
           ],
           isPlaceholder: false,
         },
@@ -382,16 +371,24 @@ export const usePortfolioStore = create<PortfolioState>()(
     }),
     {
       name: "portfolio-storage-v6",
-      version: 2,
+      version: 3,
       migrate: (persistedState: unknown) => {
         if (!persistedState || typeof persistedState !== "object") {
           return persistedState as PortfolioState;
         }
         const state = persistedState as Partial<PortfolioState>;
-        if (state.aboutBio === PREVIOUS_DEFAULT_BIO) {
-          return { ...state, aboutBio: DEFAULT_ABOUT_BIO } as PortfolioState;
-        }
-        return state as PortfolioState;
+        const nextBio =
+          state.aboutBio === PREVIOUS_DEFAULT_BIO
+            ? DEFAULT_ABOUT_BIO
+            : state.aboutBio;
+        const nextProjects = Array.isArray(state.projects)
+          ? state.projects.filter((p) => p.slug !== "personal-ai-course")
+          : state.projects;
+        return {
+          ...state,
+          aboutBio: nextBio,
+          projects: nextProjects,
+        } as PortfolioState;
       },
     }
   )

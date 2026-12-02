@@ -34,21 +34,21 @@ export function JourneyChapter() {
     {
       id: "proj-openbot",
       tag: "BUILD ENTRY",
-      period: "In Progress",
+      period: "Completed (Personal)",
       title: "OpenBot — Multi-Agent System",
       subtitle: "Personal AI Workforce Architecture",
       details:
-        "Exploring orchestrator-to-agent delegation, strict execution bounds, and messaging notifications.",
+        "Working personal multi-agent system with orchestrator-to-agent delegation, bounded execution, and messaging notifications.",
       branch: "build",
     },
     {
       id: "proj-portfolioforge",
       tag: "BUILD ENTRY",
-      period: "Documented",
+      period: "Live",
       title: "PortfolioForge",
       subtitle: "Resume-to-Portfolio Platform",
       details:
-        "Structured upload-to-portfolio generation workflow built with Next.js and TypeScript.",
+        "Live fullstack resume-to-portfolio builder built with Next.js, Express, AWS S3, NVIDIA Nemotron, and Supabase.",
       branch: "build",
     },
     {

@@ -49,25 +49,25 @@ export default function JourneyPage() {
     {
       id: "build-openbot",
       tag: "BUILD MILESTONE",
-      period: "In Progress",
+      period: "Completed (Personal)",
       title: "OpenBot — Multi-Agent System",
-      place: "Personal Architecture Exploration",
+      place: "Personal Cloud-Hosted Agent System",
       summary:
-        "Exploring orchestrator-to-agent delegation, strict execution bounds, and messaging notifications.",
+        "Working personal multi-agent orchestration system with strict execution bounds and messaging notifications.",
       expandedContext:
-        "Focuses on bounded agent roles and cloud-hosted workflows; production integrations are not claimed as operational.",
+        "Completed for private personal workflows, routing bounded multi-step tasks across specialized agents inside a personal cloud environment.",
       kind: "Build",
     },
     {
       id: "build-portfolioforge",
       tag: "BUILD MILESTONE",
-      period: "Documented",
+      period: "Live",
       title: "PortfolioForge",
       place: "Resume-to-Portfolio Platform",
       summary:
-        "Guided upload-to-portfolio workflow built with Next.js, TypeScript, and Tailwind CSS.",
+        "Completed and live AI-powered resume-to-portfolio builder using Next.js, Express, AWS S3, NVIDIA Nemotron, and Supabase.",
       expandedContext:
-        "Designed to convert structured resume information into clean, publishable web portfolios.",
+        "Converts PDF resumes into customizable, editable multi-template web portfolios with visual editing and AI Copilot.",
       kind: "Build",
     },
     {

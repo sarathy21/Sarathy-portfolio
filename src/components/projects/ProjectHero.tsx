@@ -1,14 +1,19 @@
+import { ArrowUpRight } from "lucide-react";
 import { MetadataLabel } from "@/components/ui/MetadataLabel";
 import { EditorialRule } from "@/components/ui/EditorialRule";
 import { Reveal } from "@/components/ui/Reveal";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import type { ProjectCaseStudy } from "@/data/projects";
+import type { ProjectCaseStudy, ProjectStatusLabel } from "@/data/projects";
 
-const statusBadgeStyles: Record<ProjectCaseStudy["status"], string> = {
-  Documented: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
-  "In Progress": "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
-  Concept: "bg-[#D6F25B]/60 text-[#0E1330] border-[#0E1330]/20",
-  Placeholder: "bg-[#FFFFFF] text-[#55597A] border-[#DCDFEC]",
+const statusBadgeStyles: Record<ProjectStatusLabel, string> = {
+  Live: "bg-[#12A064]/12 text-[#0B7A4B] border-[#12A064]/35",
+  Completed: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  Operational: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  Deployed: "bg-[#12A064]/10 text-[#0B7A4B] border-[#12A064]/30",
+  "Local Desktop Application":
+    "bg-[#D6F25B]/60 text-[#0E1330] border-[#0E1330]/20",
+  Prototype: "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
+  "In Development": "bg-[#3B3BFF]/10 text-[#3B3BFF] border-[#3B3BFF]/30",
 };
 
 interface ProjectHeroProps {
@@ -57,10 +62,58 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         </Reveal>
 
         <Reveal delay={0.14}>
-          <p className="mt-6 max-w-[62ch] text-base md:text-lg text-[#3A3F60] leading-relaxed">
-            {project.overview}
-          </p>
+          <div className="mt-6 space-y-3 max-w-[64ch]">
+            <p className="text-base md:text-lg text-[#3A3F60] leading-relaxed">
+              {project.overview}
+            </p>
+            <p className="text-sm text-[#55597A] leading-relaxed">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#0E1330] mr-2">
+                Motivation:
+              </span>
+              {project.motivation}
+            </p>
+          </div>
         </Reveal>
+
+        {(project.link || project.github) && (
+          <Reveal delay={0.18} className="mt-8 flex flex-wrap items-center gap-3">
+            {project.link && project.link !== "#" && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open Live App — ${project.title} (opens in a new tab)`}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#3B3BFF] text-[#FFFFFF] hover:bg-[#0E1330] transition-colors px-5 py-2.5 text-sm font-medium min-h-[44px]"
+              >
+                <span>Open Live App</span>
+                <ArrowUpRight
+                  className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+            {project.github && project.github !== "#" && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View Source on GitHub — ${project.title} (opens in a new tab)`}
+                className="group inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] border border-[#0E1330]/20 text-[#0E1330] hover:border-[#3B3BFF] hover:text-[#3B3BFF] transition-colors px-5 py-2.5 text-sm font-medium min-h-[44px]"
+              >
+                <span>View Source on GitHub</span>
+                <ArrowUpRight
+                  className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  aria-hidden="true"
+                />
+              </a>
+            )}
+            {project.link && project.link !== "#" && (
+              <span className="font-mono text-[11px] text-[#55597A]">
+                Live app may require account signup or login.
+              </span>
+            )}
+          </Reveal>
+        )}
       </div>
     </section>
   );

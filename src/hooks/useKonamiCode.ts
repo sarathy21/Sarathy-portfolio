@@ -1,39 +1,42 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 
-const SECRET_SEQUENCE = ['s', 's', 's'];
+const SECRET_SEQUENCE = ["s", "s", "s"];
 
+/** Navigates to /sarathy-admin when the secret key sequence is pressed outside editable fields. */
 export function useKonamiCode() {
   const router = useRouter();
-  const [, setSequence] = useState<string[]>([]);
+  const sequenceRef = useRef<string[]>([]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore keypresses inside inputs or textareas
+      const target = e.target as HTMLElement | null;
       if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable
       ) {
         return;
       }
 
       const key = e.key.toLowerCase();
-      
-      setSequence((prev) => {
-        const newSequence = [...prev, key].slice(-SECRET_SEQUENCE.length);
-        
-        if (newSequence.join('') === SECRET_SEQUENCE.join('')) {
-          router.push('/sarathy-admin');
-          return []; // reset after triggering
-        }
-        
-        return newSequence;
-      });
+      const nextSequence = [...sequenceRef.current, key].slice(
+        -SECRET_SEQUENCE.length
+      );
+
+      if (nextSequence.join("") === SECRET_SEQUENCE.join("")) {
+        sequenceRef.current = [];
+        router.push("/sarathy-admin");
+        return;
+      }
+
+      sequenceRef.current = nextSequence;
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [router]);
 }
