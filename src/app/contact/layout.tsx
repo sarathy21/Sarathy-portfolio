@@ -6,6 +6,7 @@ export const metadata: Metadata = {
     "Get in touch with Sarathy S — open to collaborations, conversations, and opportunities.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    images: "/opengraph-image",
     title: "06 Response — Contact | Sarathy.me",
     description:
       "Reach out for collaborations, engineering conversations, and new opportunities.",

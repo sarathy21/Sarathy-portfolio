@@ -6,6 +6,7 @@ export const metadata: Metadata = {
     "Ideas explored, systems tested, and technologies in motion — multi-agent systems, RAG research, workflow automation, local LLM exploration, and infrastructure.",
   alternates: { canonical: "/lab" },
   openGraph: {
+    images: "/opengraph-image",
     title: "03 Lab — The Lab | Sarathy.me",
     description:
       "Ideas explored. Systems tested. Technologies in motion.",

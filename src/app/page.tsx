@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { HeroScene } from "@/components/home/HeroScene";
 import { CuriosityChapter } from "@/components/home/CuriosityChapter";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <JourneyChapter />
         <ResponseChapter />
       </main>
+      <Script src="/sarathy-journey.js" data-mode="full" strategy="afterInteractive" />
     </PageTransition>
   );
 }

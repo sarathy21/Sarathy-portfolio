@@ -32,7 +32,7 @@ export function HeroScene() {
           <div className="lg:col-span-7">
             {/* Status Chip */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.5,
@@ -51,7 +51,7 @@ export function HeroScene() {
 
             {/* Headline with Lime Highlighter behind "it." */}
             <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? false : { y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.65,
@@ -84,7 +84,7 @@ export function HeroScene() {
 
             {/* Instrument Serif Italic Sub-line */}
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
@@ -98,7 +98,7 @@ export function HeroScene() {
 
             {/* Introductory Copy */}
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
@@ -113,7 +113,7 @@ export function HeroScene() {
 
             {/* Primary & Secondary Actions */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
@@ -146,7 +146,7 @@ export function HeroScene() {
 
             {/* Quick Chapter Path Hint */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              initial={prefersReducedMotion ? false : false}
               animate={{ opacity: 1 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
@@ -173,7 +173,7 @@ export function HeroScene() {
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
               initial={
-                prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 18 }
+                prefersReducedMotion ? false : { scale: 0.96, y: 18 }
               }
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{

@@ -5,7 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/sarathy-admin"],
     },
     sitemap: "https://sarathy.me/sitemap.xml",
   };

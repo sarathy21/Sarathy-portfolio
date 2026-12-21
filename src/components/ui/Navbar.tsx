@@ -5,11 +5,9 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useKonamiCode } from "@/hooks/useKonamiCode";
 import { REQUEST_CHAPTERS, getChapterIndexForPath } from "@/lib/chapters";
 
 export function Navbar() {
-  useKonamiCode();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();

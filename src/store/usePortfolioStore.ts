@@ -161,30 +161,30 @@ export const usePortfolioStore = create<PortfolioState>()(
           id: "1",
           year: "2025 - 2027",
           degree: "MCA (Master of Computer Applications)",
-          institution: "Karpagam Academy of Higher Education",
+          institution: "Karpagam Academy of Higher Education, Coimbatore",
           details:
-            "Currently pursuing — specializing in Cloud Computing and AI.",
+            "Currently pursuing — specializing in Cloud Computing and AI. CGPA: 7.1 (first semester).",
         },
         {
           id: "2",
           year: "2022 - 2025",
           degree: "BCA (Bachelor of Computer Applications)",
-          institution: "National College (Autonomous)",
-          details: "Grade: 68.5%",
+          institution: "National College, Trichy",
+          details: "CGPA: 7.13",
         },
         {
           id: "3",
-          year: "2020 - 2022",
+          year: "2021 - 2022",
           degree: "HSC (Higher Secondary)",
-          institution: "St. James Matric. Higher Secondary School",
-          details: "CGPA: 7.0",
+          institution: "St. James Matric. Higher Secondary School, Trichy",
+          details: "Percentage: 68.5",
         },
         {
           id: "4",
-          year: "2020",
+          year: "2019 - 2020",
           degree: "SSLC (Secondary School)",
-          institution: "St. James Matric. Higher Secondary School",
-          details: "Completed secondary education.",
+          institution: "St. James Matric. Higher Secondary School, Trichy",
+          details: "Percentage: 58",
         },
       ],
 
@@ -370,7 +370,7 @@ export const usePortfolioStore = create<PortfolioState>()(
         })),
     }),
     {
-      name: "portfolio-storage-v6",
+      name: "portfolio-storage-v7",
       version: 3,
       migrate: (persistedState: unknown) => {
         if (!persistedState || typeof persistedState !== "object") {

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
     "Explorations in multi-agent systems, AI workflows, cloud architecture, and automation experiments by Sarathy S.",
   alternates: { canonical: "/experiments" },
   openGraph: {
+    images: "/opengraph-image",
     title: "03 Lab — Experiments | Sarathy.me",
     description:
       "AI experiments, multi-agent systems, workflow automation, and future explorations.",
