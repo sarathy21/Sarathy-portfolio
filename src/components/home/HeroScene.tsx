@@ -192,12 +192,12 @@ export function HeroScene() {
               {/* Arch-Shaped Portrait Frame */}
               <div className="relative z-10 aspect-[4/5] w-full overflow-hidden border-2 border-[#0E1330] bg-[#FFFFFF] rounded-[220px_220px_28px_28px] shadow-[0_18px_45px_rgba(14,19,48,0.12)]">
                 <Image
-                  src="/profile-portrait.jpg"
+                  src="/profile-portrait.webp"
                   alt="Portrait of Sarathy S"
                   fill
                   priority
                   sizes="(max-width: 640px) 85vw, 360px"
-                  className="object-cover object-top"
+                  className="object-cover object-bottom"
                 />
               </div>
 
