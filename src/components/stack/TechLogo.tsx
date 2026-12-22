@@ -364,6 +364,41 @@ function BrandSvg({ icon, className }: { icon: TechIconKey; className: string })
           <path d="M23.15 2.587L18.21.21a1.494 1.494 0 00-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 00-1.276.057L.327 7.261A1 1 0 00.326 8.74L3.899 12 .326 15.26a1 1 0 00.001 1.479L1.65 17.94a.999.999 0 001.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 001.704.29l4.942-2.377A1.5 1.5 0 0024 20.06V3.939a1.5 1.5 0 00-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z" />
         </svg>
       );
+    case "claudecode":
+      return (
+        <svg viewBox="0 0 24 24" className={className}>
+          <rect width="24" height="24" rx="5" fill="#D97757" />
+          <path d="M12 5v14M5 12h14M7.05 7.05l9.9 9.9M16.95 7.05l-9.9 9.9" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "clerk":
+      return (
+        <svg viewBox="0 0 24 24" className={className}>
+          <rect width="24" height="24" rx="5" fill="#6C47FF" />
+          <text x="12" y="16.2" textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" fill="#FFFFFF">C</text>
+        </svg>
+      );
+    case "zorcha":
+      return (
+        <svg viewBox="0 0 24 24" className={className}>
+          <rect width="24" height="24" rx="5" fill="#0E1330" />
+          <text x="12" y="16.2" textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" fill="#D6F25B">Z</text>
+        </svg>
+      );
+    case "composio":
+      return (
+        <svg viewBox="0 0 24 24" className={className}>
+          <rect width="24" height="24" rx="5" fill="#111111" />
+          <text x="12" y="16.2" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" fill="#FFFFFF">Co</text>
+        </svg>
+      );
+    case "mcp":
+      return (
+        <svg viewBox="0 0 24 24" className={className}>
+          <rect width="24" height="24" rx="5" fill="#0E1330" />
+          <text x="12" y="16.2" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" fill="#FFFFFF">MCP</text>
+        </svg>
+      );
     case "antigravity":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none">

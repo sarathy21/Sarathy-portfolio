@@ -221,7 +221,7 @@ export default function AboutPage() {
                 href="/projects"
                 className="group inline-flex items-center gap-2 rounded-full bg-[#3B3BFF] text-[#FFFFFF] hover:bg-[#0E1330] transition-colors px-6 py-3 text-sm font-medium"
               >
-                <span>Next: 02 Build</span>
+                <span>Next: 02 My Works</span>
                 <ArrowRight
                   className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
                   aria-hidden="true"

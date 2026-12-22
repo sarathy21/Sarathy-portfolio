@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Sarathy.me",
   },
   description:
-    "Curiosity started it. Technology became the journey. Personal digital experience of Sarathy S — Curiosity, Build, Lab, Stack, Journey, Response.",
+    "Curiosity started it. Technology became the journey. Personal digital experience of Sarathy S — Curiosity, My Works, Lab, Stack, Journey, Response.",
   alternates: {
     canonical: "/",
   },

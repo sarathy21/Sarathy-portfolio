@@ -17,9 +17,9 @@ export const REQUEST_CHAPTERS: RequestChapter[] = [
   {
     number: "02",
     id: "build",
-    label: "Build",
+    label: "My Works",
     href: "/projects",
-    description: "Six case studies",
+    description: "Six projects",
   },
   {
     number: "03",

@@ -233,15 +233,15 @@ export const usePortfolioStore = create<PortfolioState>()(
         },
         {
           id: "4",
-          slug: "thirukkural-ai",
-          title: "Thirukkural AI Chatbot",
+          slug: "gsm-mohan-store",
+          title: "GSM Mohan Store",
           description:
-            "Conversational chatbot helping users explore Thirukkural in Tamil or English via WhatsApp and AWS serverless.",
-          link: "/projects/thirukkural-ai",
-          tech: ["Amazon Lex", "AWS Lambda", "DynamoDB", "API Gateway", "Twilio API"],
+            "Live e-commerce site for a Trichy retail store: about 750 products, cart, cash-on-delivery checkout and home delivery.",
+          link: "/projects/gsm-mohan-store",
+          tech: ["Next.js", "Vercel", "E-commerce"],
           features: [
-            "AI-powered Kural search in Tamil & English",
-            "Real-time WhatsApp integration via Twilio",
+            "Catalogue with category, brand, search and budget filters",
+            "Cart, cash-on-delivery checkout and order tracking",
           ],
           isPlaceholder: false,
         },
@@ -370,7 +370,7 @@ export const usePortfolioStore = create<PortfolioState>()(
         })),
     }),
     {
-      name: "portfolio-storage-v7",
+      name: "portfolio-storage-v8",
       version: 3,
       migrate: (persistedState: unknown) => {
         if (!persistedState || typeof persistedState !== "object") {

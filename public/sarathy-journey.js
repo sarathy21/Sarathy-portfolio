@@ -56,6 +56,7 @@
         main, footer { position: relative; z-index: 1; }
         main > section, ${IDS.map(i => '#' + i).join(',')} { background-color: #F5F6FA !important; position: relative; z-index: 1; }
         main > section:first-child { background-color: rgba(245,246,250,.55) !important; }
+        @media (max-aspect-ratio: 4/5) { main > section:first-child { background-color: #F5F6FA !important; } }
         ${IDS.map(i => "#" + i).join(",")} { height: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: hidden !important; }
         .sj-stage { height: 100vh; position: relative; z-index: 1; }
         .sj-stage[data-hint]::after { content: attr(data-hint); position: absolute; left: 50%; top: 96px; transform: translateX(-50%); font: 500 12px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; background: #0E1330; color: #D6F25B; white-space: nowrap; }
@@ -172,6 +173,7 @@
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio * 1.25, 2.5));
     const MAXANISO = renderer.capabilities.getMaxAnisotropy();
+    const PORTRAIT = () => FULL && innerWidth / innerHeight < 0.8;  // phones: each scene is framed to fill the screen
     renderer.setClearColor(0x000000, 0);
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.NoToneMapping;  // brand colours must come out exactly as on the site
@@ -268,7 +270,7 @@
     const sec = id => document.getElementById(id);
     const heads = id => [...sec(id).querySelectorAll('h3')];
     const cardOf = h => { let c = h; while (c.parentElement && c.parentElement.querySelectorAll('h3').length === 1) c = c.parentElement; return c; };
-    const leaves = root => [...root.querySelectorAll('*')].filter(e => !e.children.length).map(e => ({ el: e, t: clean(e.textContent) })).filter(x => x.t);
+    const leaves = root => [...root.querySelectorAll('*')].filter(e => !e.children.length && !e.closest('svg')).map(e => ({ el: e, t: clean(e.textContent) })).filter(x => x.t);
     const before = (card, h) => leaves(card).filter(x => !h.contains(x.el) && (x.el.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
     const after = (card, h) => leaves(card).filter(x => !h.contains(x.el) && (x.el.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_PRECEDING));
     const safe = f => { try { return f(); } catch (e) { console.warn('sarathy-journey: could not read', e); return []; } };
@@ -407,30 +409,37 @@
       } });
     }
 
-    { // 02 Build: the six real project cards deal in as app windows, each with its own category and status
+    { // 02 My Works: the real project cards deal in as app windows, each with its own category and status
       const g = new T.Group(); g.position.copy(stationAt(2)).add(new T.Vector3(0.7, 0.18, 1.1)); g.rotation.y = -0.08; scene.add(g);  // forward and flat: the cards read like a real grid
       const P2 = DATA.projects, n = P2.length;
+      if (n > 6) { g.scale.setScalar(0.8); g.position.x -= 0.5; g.position.y += 0.05; }  // a third row: shrink so the grid still fits the frame
       const cards = P2.map((p, i) => {
         const live = /^live$/i.test(p.status);
-        const pnl = panel([
+        const cardPanel = withDesc => panel([
           { t: [p.num, p.category].filter(Boolean).join(' / '), size: 30, font: 'mono', weight: 500, color: '#55597a', gap: 8, maxW: 560 },
           { t: p.title, size: 58, weight: 700, color: '#11131c', gap: 12, maxW: 640 },
-          ...(p.desc ? [{ t: p.desc, size: 30, weight: 400, color: '#3a3f60', gap: 16, maxW: 640 }] : []),
+          ...(withDesc && p.desc ? [{ t: p.desc, size: 30, weight: 400, color: '#3a3f60', gap: 16, maxW: 640 }] : []),
           ...(p.status ? [{ t: p.status, size: 30, font: 'mono', weight: 600, pill: true, pillColor: live ? '#d6f55b' : '#eef0f6', color: '#11131c' }] : []),
         ], { dots: true, border: live ? '#3d3df5' : '#DCDFEC', minW: 700 });
         const holder = new T.Group(); g.add(holder);
-        const s = sign(pnl, 0.9, 1.2, holder);
-        add(new T.BoxGeometry(s.geometry.parameters.width, s.geometry.parameters.height, 0.03), live ? M.blue : M.white, 0, 0, -0.025, holder);
-        const col = i % 3, row = Math.floor(i / 3);
-        const home = new T.Vector3((col - 1) * 1.2, row ? -0.5 : 0.5, 0);
+        const face = (withDesc) => {                                           // desktop card with summary; phone card without, so it can be wider
+          const f = new T.Group(); holder.add(f);
+          const s = sign(cardPanel(withDesc), 0.9, 1.2, f);
+          add(new T.BoxGeometry(s.geometry.parameters.width, s.geometry.parameters.height, 0.03), live ? M.blue : M.white, 0, 0, -0.025, f);
+          return f;
+        };
+        const faceL = face(true), faceP = face(false);
+        const rows = Math.ceil(n / 3), row = Math.floor(i / 3), inRow = Math.min(3, n - row * 3), col = i % 3;
+        const home = new T.Vector3((col - (inRow - 1) / 2) * 1.2, (rows - 1) / 2 - row, 0);  // any count: rows of 3, last row centred
         hit([holder], show(p.el));
-        return { holder, home, live, ry: (1 - col) * 0.06 };
+        return { holder, faceL, faceP, home, homeP: new T.Vector3(0, ((n - 1) / 2 - i) * 0.56, 0), live, ry: (1 - col) * 0.06 };
       });
       const from = new T.Vector3(-2.2, 0, 0.6);
       stations.push({ g, update(a, near, t) {
         cards.forEach((c, i) => {
           const e = ease3(stagger(a, i, n, 0.5));
-          c.holder.position.lerpVectors(from, c.home, e);
+          const pt = PORTRAIT(); c.faceL.visible = !pt; c.faceP.visible = pt; c.faceL.scale.setScalar(pt ? 1e-3 : 1); c.faceP.scale.setScalar(pt ? 1 : 1e-3);  // hidden face shrunk so it does not count in the framing box
+          c.holder.position.lerpVectors(from, pt ? c.homeP : c.home, e);
           c.holder.position.y += near * Math.sin(t * 1.5 + i) * 0.02 + (c.live ? near * 0.04 : 0);
           c.holder.rotation.set(0, c.ry + (1 - e) * 1.4, (1 - e) * 0.5);
           c.holder.scale.setScalar(Math.max(0.001, e) * (c.live ? 1 + 0.03 * near * (1 + Math.sin(t * 3)) : 1));
@@ -639,6 +648,17 @@
     const onKey = ev => { if (ev.key === 'Escape') closeCard(); };
     addEventListener('pointermove', onMove, { passive: true }); addEventListener('click', onClick); addEventListener('keydown', onKey);
 
+    const stBoxes = {};
+    function stationBox(i) {
+      const key = i + (PORTRAIT() ? 'p' : 'l');
+      if (!stBoxes[key]) {
+        const st = stations[i]; st.update(1, 0, 0); st.g.updateMatrixWorld(true);
+        const b = new T.Box3().setFromObject(st.g);
+        stBoxes[key] = { c: b.getCenter(new T.Vector3()), s: b.getSize(new T.Vector3()) };
+      }
+      return stBoxes[key];
+    }
+
     // ---------- loop ----------
     if (!FULL) collect();
     let dirty = true, lastY = -1, lastCheck = 0, region = null, shown = 0, k = chapter();
@@ -678,6 +698,14 @@
       const dist = Math.max(halfH / tan, halfW / (tan * aspect)) * 1.05;
       wLook.copy(pos).add(new T.Vector3(side * 0.9, FULL ? 0.35 : 0.2, -0.7 - end * 0.3));
       wPos.copy(wLook).add(new T.Vector3(-0.15 * dist, 0.24 * dist, dist));
+      if (PORTRAIT() && k > 0.5) {
+        const i0 = Math.min(6, Math.max(1, Math.floor(k))), i1 = Math.min(6, i0 + 1), fr = clamp01(k - i0);
+        const A = stationBox(i0), B = stationBox(i1), c = A.c.clone().lerp(B.c, fr), sz = A.s.clone().lerp(B.s, fr);
+        const usable = Math.max(0.5, (innerHeight - 230) / innerHeight);   // room for the header, hint and chapter bar
+        const hw = sz.x / 2 * 1.22, hh = Math.max(sz.y, sz.z * 0.5) / 2 * 1.1 / usable;
+        const d = Math.max(hh / tan, hw / (tan * aspect));
+        wLook.copy(c); wPos.copy(c).add(new T.Vector3(-0.15 * d, 0.24 * d, d));
+      }
       if (snap) { camPos.copy(wPos); camLook.copy(wLook); snap = false; }
       const e = reduce ? 1 : 1 - Math.exp(-dt * 4); camPos.lerp(wPos, e); camLook.lerp(wLook, e);
       camera.position.copy(camPos); camera.lookAt(camLook); camera.aspect = aspect; camera.updateProjectionMatrix();

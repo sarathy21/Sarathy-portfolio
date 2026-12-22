@@ -24,7 +24,7 @@ const contactChannels = [
 
 const footerLinks = [
   { label: "Story", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "My Works", href: "#projects" },
   { label: "Experiments", href: "#experiments" },
   { label: "Skills", href: "#skills" },
   { label: "Journey", href: "#education" },

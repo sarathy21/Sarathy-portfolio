@@ -109,6 +109,16 @@ const diagrams: Record<
     ],
     flow: "Single-machine Electron App",
   },
+  ecommerce: {
+    title: "Next.js Storefront on Vercel",
+    nodes: [
+      { label: "Catalogue", detail: "~750 products, search & filters" },
+      { label: "Cart", detail: "Minimum order ₹200" },
+      { label: "COD Checkout", detail: "GST bill" },
+      { label: "Order Tracking", detail: "Home delivery" },
+    ],
+    flow: "Browse → Cart → Checkout → Delivery",
+  },
   linkedin: {
     title: "VPS-Hosted Approval-Gated Workflow",
     nodes: [

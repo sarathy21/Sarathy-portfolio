@@ -1,7 +1,7 @@
 import { ArrowUpRight, Clock } from "lucide-react";
 import { MetadataLabel } from "@/components/ui/MetadataLabel";
 import { Reveal } from "@/components/ui/Reveal";
-import type { ProjectCaseStudy } from "@/data/projects";
+import { PROJECT_CASE_STUDIES, type ProjectCaseStudy } from "@/data/projects";
 
 interface ProjectMetadataProps {
   project: ProjectCaseStudy;
@@ -24,7 +24,7 @@ export function ProjectMetadata({ project }: ProjectMetadataProps) {
             <div>
               <MetadataLabel className="mb-1.5 block">Index</MetadataLabel>
               <div className="font-mono text-sm text-[#0E1330]">
-                02 Build · Entry {project.number} / 06
+                02 My Works · Entry {project.number} / {String(PROJECT_CASE_STUDIES.length).padStart(2, "0")}
               </div>
             </div>
             <div>

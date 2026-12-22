@@ -13,7 +13,7 @@ export function ProjectsSection() {
       <div className="editorial-container">
         <SectionHeader
           index="03"
-          label="Selected Projects"
+          label="My Works"
           title="Seven chapters of building & problem-solving."
           subtitle="A curated index of systems, applications, and prototypes. Placeholder slots are reserved for upcoming documented work."
         />

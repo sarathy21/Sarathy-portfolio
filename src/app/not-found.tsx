@@ -30,7 +30,7 @@ export default function NotFound() {
 
         <p className="mt-6 max-w-[52ch] text-base md:text-lg text-[#3A3F60] leading-relaxed">
           The requested path could not be resolved. Return to the main journey
-          or browse the six documented project case studies.
+          or browse the six documented projects.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -45,7 +45,7 @@ export default function NotFound() {
             href="/projects"
             className="inline-flex items-center rounded-full px-6 py-3.5 bg-[#FFFFFF] border border-[#DCDFEC] text-sm font-medium text-[#0E1330] hover:border-[#3B3BFF] hover:text-[#3B3BFF] transition-colors"
           >
-            Browse 02 Build
+            Browse 02 My Works
           </Link>
         </div>
       </div>

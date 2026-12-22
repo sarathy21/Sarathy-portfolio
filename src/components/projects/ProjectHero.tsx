@@ -27,7 +27,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "02 Build", href: "/projects" },
+            { label: "02 My Works", href: "/projects" },
             { label: project.title },
           ]}
         />

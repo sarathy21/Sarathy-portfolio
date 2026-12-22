@@ -27,7 +27,7 @@ const STATUS_BADGE_STYLES: Record<ProjectStatusLabel, string> = {
 const CARD_GRID_PLACEMENTS: Record<string, string> = {
   openbot: "md:col-span-1 lg:col-span-6",
   "job-portal": "md:col-span-1 lg:col-span-6",
-  "thirukkural-ai": "md:col-span-2 lg:col-span-4",
+  "gsm-mohan-store": "md:col-span-2 lg:col-span-4",
   "billing-software": "md:col-span-1 lg:col-span-4",
   "linkedin-automation": "md:col-span-1 lg:col-span-4",
 };
@@ -110,6 +110,18 @@ function FeaturedProjectCard({ project }: { project: ProjectCaseStudy }) {
                     aria-hidden="true"
                   />
                 </Link>
+
+                {project.link?.startsWith("http") ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDFEC] bg-[#FFFFFF] text-[#0E1330] hover:border-[#3B3BFF] hover:text-[#3B3BFF] transition-colors px-4 py-2.5 text-sm font-medium min-h-[42px]"
+                  >
+                    <span>Live site</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
 
                 {project.github ? (
                   <a
@@ -255,6 +267,17 @@ function SupportingProjectCard({
                 aria-hidden="true"
               />
             </Link>
+            {project.link?.startsWith("http") ? (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-2 text-sm font-medium text-[#0E1330] hover:text-[#3B3BFF] transition-colors min-h-[36px]"
+              >
+                <span>Visit live site</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
         </div>
       </article>
@@ -278,7 +301,7 @@ export function BuildChapter() {
               02
             </span>
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#55597A]">
-              Build — Six Case Studies
+              My Works — Six Projects
             </span>
           </div>
           <Link

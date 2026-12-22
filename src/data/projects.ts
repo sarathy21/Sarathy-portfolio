@@ -48,7 +48,8 @@ export interface ProjectCaseStudy {
     | "job-portal"
     | "thirukkural"
     | "billing"
-    | "linkedin";
+    | "linkedin"
+    | "ecommerce";
   architectureOverview: {
     isConceptual: boolean;
     summary: string;
@@ -424,8 +425,90 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     ],
   },
   {
-    slug: "openbot",
+    slug: "gsm-mohan-store",
     number: "02",
+    title: "GSM Mohan Store",
+    subtitle:
+      "Live online store for a neighbourhood retail shop in Trichy District, with about 750 products and home delivery.",
+    category: "E-commerce Web App",
+    status: "Live",
+    hostingEnvironment: "Vercel (Next.js) — live at gsmmohanstore.com",
+    statusNote:
+      "Completed and live for a real local business. Customers can browse the full catalogue online; ordering follows the store's opening status.",
+    role: "Full-Stack Developer (Client Project)",
+    roleResponsibilities: [
+      "Product catalogue, category and brand pages, search and filters",
+      "Cart, cash-on-delivery checkout and order tracking",
+      "Customer accounts, product request form, help and policy pages",
+      "Tamil language option and mobile-first layout",
+    ],
+    summary:
+      "A live e-commerce site for GSM Mohan Agency: about 750 products, cart, cash-on-delivery checkout and local home delivery.",
+    overview:
+      "GSM Mohan Store is the online shop for GSM Mohan Agency, a retail store in Thuvarankurichy, Trichy District. It sells stationery, toys, footwear, bags, gifts and home goods, and delivers to Thuvarankurichy and nearby villages.",
+    motivation:
+      "A neighbourhood store needed a way for nearby customers to browse stock and order from home without depending only on phone calls or walk-ins.",
+    problemStatement:
+      "Customers had no way to see what the store stocked or place an order remotely. The store needed a simple, local-language-friendly shop with cash on delivery.",
+    useCases: {
+      intendedUsers:
+        "Customers in Thuvarankurichy and nearby villages, and the store team managing orders.",
+      scenarios: [
+        "Browsing products by category, brand, budget or offer.",
+        "Adding items to the cart and checking out with cash on delivery.",
+        "Sending a full shopping list over WhatsApp or requesting a product the store does not list.",
+      ],
+      valueDelivered:
+        "Gives a local shop a real online storefront with home delivery, a GST bill and order tracking.",
+    },
+    tech: ["Next.js", "Vercel", "E-commerce"],
+    techCategories: [
+      { category: "Frontend", items: ["Next.js"] },
+      { category: "Deployment & DevOps", items: ["Vercel"] },
+      { category: "APIs & Integrations", items: ["WhatsApp ordering"] },
+    ],
+    architectureType: "ecommerce",
+    architectureOverview: {
+      isConceptual: false,
+      summary:
+        "Next.js storefront deployed on Vercel serving the catalogue, cart, checkout, accounts and order tracking.",
+      components: [
+        "Product catalogue with categories, brands, search and budget filters",
+        "Cart and cash-on-delivery checkout",
+        "Customer accounts and order tracking",
+        "WhatsApp shopping-list ordering and product request form",
+      ],
+      dataFlow: "Browse → Cart → COD Checkout → Order Tracking → Home Delivery",
+      environment: "Vercel (live production)",
+    },
+    workflowSteps: [
+      { label: "01. Browse", detail: "Search or filter about 750 products by category, brand or budget." },
+      { label: "02. Cart", detail: "Add items; minimum order ₹200." },
+      { label: "03. Checkout", detail: "Cash on delivery with a GST bill." },
+      { label: "04. Track & Deliver", detail: "Track the order until home delivery." },
+    ],
+    implementation: {
+      completed: [
+        "Live catalogue, search, filters and offers",
+        "Cart, cash-on-delivery checkout and order tracking",
+        "Customer accounts, help, product request and policy pages",
+        "Tamil language option",
+      ],
+      partial: [],
+      experimental: [],
+      planned: [],
+    },
+    challengesAndSolutions: "Development challenges to be documented.",
+    screenshotsNote: "Visit the live site to see the store.",
+    screenshotsNeeded: ["Home page", "Product listing", "Cart and checkout"],
+    learnings:
+      "Learned what a real local business needs from an online shop: simple ordering, cash on delivery, local language and clear delivery rules.",
+    futureImprovements: [],
+    link: "https://www.gsmmohanstore.com",
+  },
+  {
+    slug: "openbot",
+    number: "03",
     title: "OpenBot — Multi-Agent System",
     subtitle: "Coordinated specialized agents operating within strict boundaries.",
     category: "Multi-Agent Systems",
@@ -546,7 +629,7 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
   },
   {
     slug: "job-portal",
-    number: "03",
+    number: "04",
     title: "Job Portal System",
     subtitle:
       "Fullstack web application with separated Next.js and Spring Boot layers.",
@@ -646,127 +729,6 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     futureImprovements: [
       "Document full role-based workflows and verified screenshots (planned)",
       "Add public deployment configuration if hosted online (planned)",
-    ],
-  },
-  {
-    slug: "thirukkural-ai",
-    number: "04",
-    title: "Thirukkural AI Chatbot",
-    subtitle:
-      "Bilingual Tamil & English conversational chatbot on WhatsApp and serverless AWS.",
-    category: "Conversational AI & Cloud",
-    status: "Completed",
-    hostingEnvironment: "AWS Serverless + WhatsApp (Twilio API)",
-    statusNote:
-      "Documented working project combining Amazon Lex, AWS Lambda, API Gateway, DynamoDB, and Twilio WhatsApp integration.",
-    role: "Creator & Cloud Developer (Personal Project)",
-    roleResponsibilities: [
-      "Conversational intent design in Amazon Lex",
-      "Serverless backend logic in AWS Lambda",
-      "DynamoDB data modeling for Kural storage",
-      "API Gateway & Twilio WhatsApp webhook integration",
-    ],
-    summary:
-      "A conversational chatbot helping users explore Thirukkural in Tamil or English via WhatsApp and serverless AWS.",
-    overview:
-      "Developed a conversational chatbot that helps users explore Thirukkural by asking questions in Tamil or English. The bot responds instantly with relevant Kurals and their meanings, making classical Tamil literature more accessible through WhatsApp and AWS serverless architecture.",
-    motivation:
-      "Classical Tamil wisdom in the Thirukkural is timeless, yet finding relevant couplets for everyday questions often requires searching dense literary indexes.",
-    problemStatement:
-      "Readers wanting quick, meaningful Thirukkural couplets in either Tamil or English lacked a frictionless conversational interface inside everyday messaging.",
-    useCases: {
-      intendedUsers:
-        "Tamil literature enthusiasts, students, and everyday readers exploring Thirukkural in Tamil or English.",
-      scenarios: [
-        "Sending a natural-language question in Tamil or English on WhatsApp.",
-        "Receiving relevant Thirukkural couplets and explanations in real time.",
-      ],
-      valueDelivered:
-        "Makes classical Tamil literature immediately accessible inside WhatsApp with serverless scalability and cost efficiency.",
-    },
-    tech: [
-      "Amazon Lex",
-      "AWS Lambda",
-      "DynamoDB",
-      "API Gateway",
-      "Twilio API",
-      "WhatsApp",
-    ],
-    techCategories: [
-      {
-        category: "AI / ML",
-        items: ["Amazon Lex (Conversational Intent Handling)"],
-      },
-      {
-        category: "Cloud Infrastructure",
-        items: ["AWS Lambda", "API Gateway", "DynamoDB"],
-      },
-      {
-        category: "APIs & Integrations",
-        items: ["Twilio API (WhatsApp Integration)"],
-      },
-    ],
-    architectureType: "thirukkural",
-    architectureOverview: {
-      isConceptual: false,
-      summary:
-        "Event-driven AWS serverless pipeline bridging WhatsApp messaging via Twilio through API Gateway into AWS Lambda, Amazon Lex, and DynamoDB.",
-      components: [
-        "WhatsApp client interface",
-        "Twilio API for real-time WhatsApp message relay",
-        "AWS API Gateway for webhook ingestion",
-        "Amazon Lex & AWS Lambda for intent handling and query execution",
-        "Amazon DynamoDB for Kural and meaning records",
-      ],
-      dataFlow:
-        "WhatsApp User → Twilio API → API Gateway → AWS Lambda + Amazon Lex → DynamoDB → WhatsApp Reply",
-      environment: "AWS Serverless Architecture",
-    },
-    workflowSteps: [
-      {
-        label: "01. User Query",
-        detail: "User sends a question in Tamil or English on WhatsApp.",
-      },
-      {
-        label: "02. Twilio & API Gateway",
-        detail: "Twilio forwards the WhatsApp message to API Gateway.",
-      },
-      {
-        label: "03. Lex & Lambda",
-        detail:
-          "Amazon Lex and AWS Lambda interpret intent and query Kural records.",
-      },
-      {
-        label: "04. DynamoDB Reply",
-        detail:
-          "Matching Kural and meaning are returned back to WhatsApp in real time.",
-      },
-    ],
-    implementation: {
-      completed: [
-        "Bilingual (Tamil & English) Kural search",
-        "Real-time WhatsApp integration via Twilio API",
-        "AWS Serverless backend using Lambda, API Gateway, Amazon Lex, and DynamoDB",
-      ],
-      partial: [],
-      experimental: [],
-      planned: [
-        "Expanded commentary exploration (planned)",
-        "Web interface companion (planned)",
-      ],
-    },
-    challengesAndSolutions: "Development challenges to be documented.",
-    screenshotsNote:
-      "Details to be confirmed — verified WhatsApp conversation screenshots and AWS architecture console captures are needed.",
-    screenshotsNeeded: [
-      "WhatsApp conversation screenshot showing Tamil & English Kural queries",
-      "AWS Lambda / Lex / DynamoDB flow capture",
-    ],
-    learnings:
-      "Gained hands-on experience wiring event-driven AWS serverless components (API Gateway, Lambda, Lex, DynamoDB) to an external messaging webhook (Twilio).",
-    futureImprovements: [
-      "Add web-based exploration UI alongside WhatsApp (planned)",
-      "Support richer thematic commentary lookups (planned)",
     ],
   },
   {

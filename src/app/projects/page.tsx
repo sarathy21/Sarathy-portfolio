@@ -36,7 +36,7 @@ export default function ProjectIndexPage() {
               <MetadataLabel accent>
                 <span>02</span>
                 <span className="text-[#DCDFEC]">/</span>
-                <span className="text-[#55597A]">Build — Project Directory</span>
+                <span className="text-[#55597A]">My Works — Directory</span>
               </MetadataLabel>
               <MetadataLabel>6 Engineering Case Studies</MetadataLabel>
             </Reveal>

@@ -32,7 +32,12 @@ export type TechIconKey =
   | "git"
   | "github"
   | "vscode"
-  | "antigravity";
+  | "antigravity"
+  | "claudecode"
+  | "clerk"
+  | "zorcha"
+  | "composio"
+  | "mcp";
 
 export interface StackTechnology {
   name: string;
@@ -92,6 +97,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
       { name: "Express.js", icon: "express", context: "PortfolioForge REST API" },
       { name: "Spring Boot", icon: "springboot", context: "Job Portal REST backend" },
       { name: "FastAPI", icon: "fastapi", context: "Smart Agriculture RAG Lab" },
+      { name: "Clerk", icon: "clerk", context: "Authentication & user management" },
     ],
   },
   {
@@ -158,6 +164,9 @@ export const STACK_CATEGORIES: StackCategory[] = [
       { name: "n8n", icon: "n8n", context: "Workflow automation lab" },
       { name: "OpenBot", icon: "openbot", context: "Personal multi-agent system" },
       { name: "Hermes", icon: "hermes", context: "Personal AI assistant exploration" },
+      { name: "MCP", icon: "mcp", context: "Model Context Protocol tool servers" },
+      { name: "Composio", icon: "composio", context: "App integrations for AI agents" },
+      { name: "Zorcha", icon: "zorcha", context: "Instagram comment & DM automation" },
     ],
   },
   {
@@ -169,6 +178,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
       { name: "Git", icon: "git", context: "Source version control" },
       { name: "GitHub", icon: "github", context: "Repositories & collaboration" },
       { name: "VS Code", icon: "vscode", context: "Primary code editor" },
+      { name: "Claude Code", icon: "claudecode", context: "Agentic coding in the terminal" },
       {
         name: "Antigravity",
         icon: "antigravity",
