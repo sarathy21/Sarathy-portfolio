@@ -93,12 +93,12 @@ export default function AboutPage() {
                   <figure className="relative z-10 overflow-hidden border-2 border-[#0E1330] bg-[#FFFFFF] rounded-[220px_220px_28px_28px]">
                     <div className="relative aspect-[4/5] w-full">
                       <Image
-                        src="/profile-portrait.png"
+                        src="/profile-portrait.jpg"
                         alt="Portrait of Sarathy S"
                         fill
                         priority
                         sizes="(max-width: 768px) 80vw, 320px"
-                        className="object-cover object-bottom scale-[1.12] origin-bottom"
+                        className="object-cover object-top"
                       />
                     </div>
                   </figure>
