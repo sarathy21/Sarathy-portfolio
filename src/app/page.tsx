@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { HeroScene } from "@/components/home/HeroScene";
+import { WhatIDoSection } from "@/components/home/WhatIDoSection";
 import { CuriosityChapter } from "@/components/home/CuriosityChapter";
 import { BuildChapter } from "@/components/home/BuildChapter";
 import { LabChapter } from "@/components/home/LabChapter";
@@ -13,6 +14,7 @@ export default function HomePage() {
     <PageTransition>
       <main>
         <HeroScene />
+        <WhatIDoSection />
         <CuriosityChapter />
         <BuildChapter />
         <LabChapter />

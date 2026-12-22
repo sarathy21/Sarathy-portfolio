@@ -65,6 +65,16 @@
         .sj-modal button.sj-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DCDFEC; background: #fff; font-size: 22px; cursor: pointer; }
         @keyframes sjIn { from { opacity: 0 } } @keyframes sjUp { from { opacity: 0; transform: translateY(24px) scale(.97) } }
         @media (prefers-reduced-motion: reduce) { .sj-modal, .sj-modal > div { animation: none } }
+        .sj-modal > div { overscroll-behavior: contain; }
+        @media (max-width: 640px) {  /* phones: a full-width bottom sheet, the card's own frame removed so the text gets the whole width, close button stays put */
+          .sj-modal { padding: 0; align-items: flex-end; }
+          .sj-modal > div { width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; padding: 0 12px calc(18px + env(safe-area-inset-bottom)); animation-name: sjSheet; }
+          .sj-modal button.sj-x { position: sticky; top: 10px; display: block; width: 44px; height: 44px; margin: 10px 0 -34px auto; z-index: 5; box-shadow: 0 2px 10px rgba(14,19,48,.18); }
+          .sj-modal > div > :not(.sj-x), .sj-modal article { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 14px 4px 8px !important; margin: 0 !important; }
+          .sj-modal > div > :not(.sj-x) > * { max-width: 100%; min-width: 0; }
+          .sj-modal h3 { overflow-wrap: anywhere; }
+        }
+        @keyframes sjSheet { from { opacity: 0; transform: translateY(40px) } }
         .sj-stage + section { border-top-left-radius: 28px; border-top-right-radius: 28px; box-shadow: 0 -18px 40px rgba(17,19,28,.06); }`;
       document.head.appendChild(style);
       for (const id of IDS) { const st = document.createElement('div'); st.className = 'sj-stage'; st.setAttribute('aria-hidden', 'true'); document.getElementById(id).after(st); stages.push(st); st.dataset.hint = id === 'response' ? 'Click a card to reach me' : id === 'curiosity' ? 'Click the board to read my story' : 'Click any card to open it'; }
