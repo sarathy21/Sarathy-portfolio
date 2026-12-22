@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
+import { TalkModal } from "@/components/ui/TalkModal";
 import { RequestProgress } from "@/components/ui/RequestProgress";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <Navbar />
+        <TalkModal />
         <div className="flex-1">{children}</div>
         <SiteFooter />
         <RequestProgress />

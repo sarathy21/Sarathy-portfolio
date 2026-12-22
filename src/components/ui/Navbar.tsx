@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTalkStore } from "@/store/useTalkStore";
 import { REQUEST_CHAPTERS, getChapterIndexForPath } from "@/lib/chapters";
 
 export function Navbar() {
@@ -76,17 +77,16 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right Actions: Electric-Indigo Resume Pill + Mobile Menu Toggle */}
+          {/* Right Actions: Electric-Indigo Let's-talk Pill + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href="/documents/sarathy.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => useTalkStore.getState().setOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#3B3BFF] text-[#FFFFFF] hover:bg-[#0E1330] transition-colors px-3.5 py-1.5 md:px-4 text-xs font-mono uppercase tracking-[0.08em]"
             >
-              <span>Resume</span>
+              <span>Let&apos;s talk</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            </button>
 
             <button
               type="button"
